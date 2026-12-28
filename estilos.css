@@ -361,3 +361,18 @@ body::after { opacity: var(--o, 0); }
 }
 @keyframes brillo-borde { 0%, 18%, 100% { background: #ffd21f; } 6%, 12% { background: #fff6c2; } }
 .lampara::before { content: ""; position: absolute; inset: -15%; background: radial-gradient(closest-side, rgb(255 190 0 / .5), rgb(255 170 0 / .25) 55%, transparent); pointer-events: none; }
+
+/* ===== Misma proporción en cualquier computadora =====
+   Todo está en rem: la letra base crece o encoge según el ancho y el alto
+   de la ventana. Referencia: 1280 x 760 = 16px. */
+.contenedor { width: min(68.75rem, 100% - 2.5rem); }
+.celda { width: 16.25rem; }
+@media (min-width: 901px) {
+  html { font-size: clamp(11px, min(1.25vw, 2.1vh), 22px); }
+  .portada { padding: 6rem 0 2rem; }
+}
+/* La sección fija también en portátiles de poca altura */
+@media (min-width: 901px) and (min-height: 480px) {
+  #quienes { height: 220vh; scroll-margin-top: -40vh; }
+  .escena { position: sticky; top: 0; height: 100vh; padding: 4.5rem 0 0; -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 80%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 80%, transparent); }
+}
