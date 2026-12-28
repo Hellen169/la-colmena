@@ -303,3 +303,6 @@ body::after { opacity: var(--p, 0); }
 /* Sin fondo propio: la sección usa el mismo fondo de colmenas que el resto */
 body::after, .luces { display: none; }
 #quienes { background: none; }
+
+/* Vuelve la oscuridad al bajar, sin rejilla amarilla: solo brilla el panal */
+body::after { display: block; }
