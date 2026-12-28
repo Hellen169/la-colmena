@@ -148,3 +148,49 @@ html.con-js .aparece:not(.visible) { opacity: 0; translate: 0 30px; }
     #06050a;
 }
 .abeja { filter: drop-shadow(0 22px 26px rgb(0 0 0 / .85)); }
+
+/* ===== Tema oscuro tecnológico en toda la página ===== */
+:root { --azul: #2f7bff; --cian: #5fe4ff; --noche: #06050a; }
+body { background: var(--noche); color: #eef2ff; }
+
+/* Colmenas fijas detrás de todo */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgb(6 5 10 / .6), rgb(6 5 10 / .6)), url("banner.svg") center / cover;
+}
+
+/* Menú */
+.barra.solida, .barra:has(.menu.abierto), html:not(.con-js) .barra {
+  background: rgb(6 5 10 / .88);
+  color: #fff;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 24px rgb(0 0 0 / .6);
+}
+.barra::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: linear-gradient(90deg, var(--amarillo), transparent 45% 55%, var(--azul)); opacity: 0; transition: opacity .3s; }
+.barra.solida::after { opacity: 1; }
+
+/* Secciones: transparentes para que se vean las colmenas */
+.seccion-miel { background: linear-gradient(180deg, transparent, rgb(11 63 158 / .28), transparent); }
+.seccion h2 { color: #fff; text-shadow: 0 0 26px rgb(47 123 255 / .8); }
+.seccion h2::after { content: ""; display: block; width: 5rem; height: 3px; margin: .8rem auto 0; background: linear-gradient(90deg, var(--amarillo), var(--azul)); box-shadow: 0 0 14px var(--azul); }
+.entrada { color: #c9d4ee; }
+
+/* Tarjetas de cristal oscuro */
+.valores article { background: rgb(8 12 28 / .82); border: 1px solid rgb(95 228 255 / .3); box-shadow: 0 14px 40px rgb(0 0 0 / .55), inset 0 0 30px rgb(47 123 255 / .12); }
+.valores article:hover { border-color: var(--amarillo); box-shadow: 0 14px 40px rgb(0 0 0 / .55), 0 0 24px rgb(255 200 10 / .35); }
+.valores article::before { box-shadow: inset 0 0 0 2px rgb(255 255 255 / .25); }
+.valores article:nth-child(3)::before { background: var(--azul); }
+.valores h3 { color: var(--amarillo); }
+.valores p { color: #c9d4ee; }
+
+/* Celdas de la red */
+.panal { filter: drop-shadow(0 0 18px rgb(47 123 255 / .55)); }
+.celda { color: var(--oscuro); }
+.celda-libre { background: #0c1a3d; color: #fff; box-shadow: inset 0 0 40px rgb(47 123 255 / .7); }
+.celda small { color: var(--oscuro); }
+
+/* Pie */
+.pie { background: rgb(3 3 6 / .92); color: #c9d4ee; border-top: 1px solid rgb(95 228 255 / .25); }
