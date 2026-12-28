@@ -97,3 +97,20 @@ function alumbrar(): void {
 window.addEventListener("scroll", alumbrar, { passive: true });
 window.addEventListener("resize", alumbrar);
 alumbrar();
+
+// Nuestra red: reparte las celdas en columnas según el ancho; las pares bajan media celda
+const vitrina = document.querySelector<HTMLElement>(".vitrina")!;
+const celdas = Array.from(vitrina.children) as HTMLElement[];
+
+function acomodar(): void {
+  const lado = celdas[0]?.offsetWidth;
+  if (!lado) return;
+  const ancho = vitrina.parentElement!.clientWidth;
+  const caben = Math.floor((ancho - lado * 0.25) / (lado * 0.75));
+  const columnas = Math.max(1, Math.min(6, celdas.length, caben));
+  vitrina.style.setProperty("--columnas", String(columnas));
+  celdas.forEach((celda, i) => celda.classList.toggle("baja", (i % columnas) % 2 === 1));
+}
+
+new ResizeObserver(acomodar).observe(vitrina.parentElement!);
+acomodar();
