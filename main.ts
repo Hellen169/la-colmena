@@ -87,6 +87,11 @@ function alumbrar(): void {
   const raiz = document.documentElement.style;
   raiz.setProperty("--p", entrada.toFixed(3));
   raiz.setProperty("--o", Math.min(entrada, salida).toFixed(3));
+  // Al salir, el panal no sube con la página (se partiría bajo el menú):
+  // se queda en su sitio y se apaga entero
+  const suelta = fija ? Math.max(0, alto - caja.bottom) : 0;
+  raiz.setProperty("--y", `${suelta.toFixed(0)}px`);
+  raiz.setProperty("--q", limitar(1 - suelta / (alto * 0.3)).toFixed(3));
 }
 
 window.addEventListener("scroll", alumbrar, { passive: true });
