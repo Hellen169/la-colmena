@@ -137,3 +137,17 @@ function acomodar(): void {
 
 new ResizeObserver(acomodar).observe(vitrina.parentElement!);
 acomodar();
+
+// Cuéntanos tu idea: abre el correo del visitante con el mensaje ya escrito
+const formulario = document.querySelector<HTMLFormElement>(".formulario")!;
+
+formulario.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  const datos = new FormData(formulario);
+  const nombre = String(datos.get("nombre")).trim();
+  const tipo = String(datos.get("tipo"));
+  const mensaje = String(datos.get("mensaje")).trim();
+  const asunto = encodeURIComponent(`${tipo}: ${nombre}`);
+  const cuerpo = encodeURIComponent(`Hola, soy ${nombre}.\r\nNecesito: ${tipo}\r\n\r\n${mensaje}`);
+  location.href = `${formulario.getAttribute("action")}?subject=${asunto}&body=${cuerpo}`;
+});

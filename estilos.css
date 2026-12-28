@@ -481,3 +481,43 @@ html:not(.con-js) .vitrina { display: flex; flex-wrap: wrap; justify-content: ce
 @media (max-width: 900px) and (min-height: 500px) and (max-height: 619px) {
   .abeja { height: 22vh; height: 22svh; }
 }
+
+/* ===== Cómo trabajamos: cuatro celdas grandes encajadas como panal =====
+   --w = ancho de la celda. Las pares bajan media celda. */
+.pasos { --w: 20rem; --h: 18rem; list-style: none; margin: 0 auto; padding: 0 0 calc(var(--h) / 2); display: grid; grid-template-columns: repeat(4, calc(var(--w) * .75)); width: calc(var(--w) * 3.25); filter: drop-shadow(0 0 14px rgb(255 190 0 / .5)); }
+.pasos li { position: relative; isolation: isolate; width: var(--w); height: var(--h); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1rem 3.4rem; text-align: center; line-height: 1.4; transition: scale .25s; }
+.pasos li:nth-child(even) { translate: 0 50%; }
+.pasos li:hover { scale: 1.04; z-index: 1; }
+.pasos li::before, .pasos li::after { content: ""; position: absolute; inset: 4px; z-index: -1; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+/* Borde que se enciende en orden: 1, 2, 3, 4 */
+.pasos li::before { background: #ffd21f; animation: paso 6s infinite;
+  clip-path: polygon(evenodd, 25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%, 25% 0,
+    calc(25% + 2px) 3px, 3px 50%, calc(25% + 2px) calc(100% - 3px), calc(75% - 2px) calc(100% - 3px), calc(100% - 3px) 50%, calc(75% - 2px) 3px, calc(25% + 2px) 3px); }
+/* Resplandor suave por dentro, sin fondo negro */
+.pasos li::after { background: radial-gradient(closest-side, rgb(255 190 0 / .07), rgb(255 190 0 / .2)); transition: background .25s; }
+.pasos li:hover::after { background: rgb(255 190 0 / .26); }
+.pasos li:nth-child(2)::before { animation-delay: 1.5s; }
+.pasos li:nth-child(3)::before { animation-delay: 3s; }
+.pasos li:nth-child(4)::before { animation-delay: 4.5s; }
+@keyframes paso { 0%, 25%, 100% { background: #ffd21f; } 8%, 17% { background: #fff; } }
+.pasos span { display: flex; align-items: center; justify-content: center; width: 3.6rem; aspect-ratio: 1 / .866; margin-bottom: .8rem; font-size: 1.4rem; font-weight: 800; color: #0b0800; background: var(--amarillo); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+.pasos h3 { margin: 0 0 .4rem; font-size: 1.15rem; color: var(--amarillo); }
+.pasos p { margin: 0; color: #eef2ff; font-size: .95rem; }
+@media (max-width: 900px) {
+  .pasos { --w: min(20rem, 100vw - 2.5rem); --h: calc(var(--w) * .9); display: flex; flex-direction: column; align-items: center; gap: .3rem; width: auto; padding: 0; }
+  .pasos li { padding: 1rem calc(var(--w) * .14); }
+  .pasos li:nth-child(even) { translate: none; }
+}
+
+/* ===== Cuéntanos tu idea ===== */
+.formulario { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 42rem; margin: 0 auto; padding: 1.8rem; text-align: left; border-radius: 1.2rem; background: rgb(8 10 22 / .85); border: 1px solid rgb(255 210 31 / .45); box-shadow: 0 14px 40px rgb(0 0 0 / .55); }
+.formulario label { display: flex; flex-direction: column; gap: .35rem; font-weight: 700; color: var(--amarillo); }
+.formulario :is(input, select, textarea) { width: 100%; font: inherit; font-size: max(16px, 1rem); font-weight: 400; color: #eef2ff; background: #05060d; border: 1px solid rgb(95 228 255 / .35); border-radius: .6rem; padding: .7rem .8rem; }
+.formulario textarea { resize: vertical; }
+.formulario .ancho { grid-column: 1 / -1; }
+.formulario .boton { justify-self: center; justify-content: center; border: 0; font: inherit; font-weight: 800; cursor: pointer; }
+.formulario .nota { margin: 0; text-align: center; font-size: .9rem; color: #c9d4ee; }
+.formulario .nota a { color: var(--cian); overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .formulario { grid-template-columns: minmax(0, 1fr); padding: 1.2rem; }
+}

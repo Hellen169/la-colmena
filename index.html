@@ -31,8 +31,9 @@
         <a href="#inicio">Inicio</a>
         <a href="#quienes">Quiénes somos</a>
         <a href="#sistemas">Sistemas</a>
+        <a href="#proceso">Proceso</a>
         <a href="#clientes" hidden>Clientes</a>
-        <a href="#contacto">Contacto</a>
+        <a href="#idea">Contacto</a>
       </nav>
     </div>
   </header>
@@ -46,7 +47,7 @@
           <p>Somos La Colmena: creamos tecnología para negocios que quieren crecer.</p>
           <p class="consola" aria-hidden="true">&gt; colmena.crear("<span id="escrito">tu idea</span>")<i></i></p>
           <div class="acciones">
-            <a class="boton" href="#contacto">Escríbenos</a>
+            <a class="boton" href="#idea">Escríbenos</a>
             <a class="boton boton-claro" href="#sistemas">Conoce los sistemas</a>
           </div>
         </div>
@@ -104,6 +105,19 @@
       </div>
     </section>
 
+    <section id="proceso" class="seccion">
+      <div class="contenedor">
+        <h2>Cómo trabajamos</h2>
+        <p class="entrada">De la idea a tu negocio en cuatro pasos.</p>
+        <ol class="pasos">
+          <li><span aria-hidden="true">1</span><h3>Nos cuentas tu idea</h3><p>Escuchamos qué necesita tu negocio y qué quieres lograr.</p></li>
+          <li><span aria-hidden="true">2</span><h3>Diseñamos</h3><p>Te mostramos cómo se verá y funcionará antes de programar.</p></li>
+          <li><span aria-hidden="true">3</span><h3>Desarrollamos</h3><p>Construimos tu software y revisamos contigo los avances.</p></li>
+          <li><span aria-hidden="true">4</span><h3>Entregamos y acompañamos</h3><p>Lo ponemos en marcha y seguimos a tu lado.</p></li>
+        </ol>
+      </div>
+    </section>
+
     <!-- Oculta hasta tener clientes reales. Para mostrarla, quita "hidden" aquí
          y en los dos enlaces "Clientes" (menú y pie). -->
     <section id="clientes" class="seccion seccion-miel" hidden>
@@ -128,6 +142,32 @@
         </ul>
       </div>
     </section>
+
+    <section id="idea" class="seccion">
+      <div class="contenedor">
+        <h2>Cuéntanos tu idea</h2>
+        <p class="entrada">Escríbenos qué necesitas y te respondemos.</p>
+        <form class="formulario" action="mailto:lacolmen4@gmail.com" method="post" enctype="text/plain">
+          <label>Tu nombre
+            <input name="nombre" type="text" autocomplete="name" maxlength="80" required>
+          </label>
+          <label>¿Qué necesitas?
+            <select name="tipo">
+              <option>Software a medida</option>
+              <option>Uno de sus productos</option>
+              <option>Página web</option>
+              <option>Aplicación</option>
+              <option>Otra cosa</option>
+            </select>
+          </label>
+          <label class="ancho">Tu mensaje
+            <textarea name="mensaje" rows="5" maxlength="1000" required></textarea>
+          </label>
+          <button class="boton ancho" type="submit">Enviar por correo</button>
+          <p class="ancho nota">Se abrirá tu aplicación de correo con el mensaje listo. Si no se abre, escríbenos a <a href="mailto:lacolmen4@gmail.com">lacolmen4@gmail.com</a>.</p>
+        </form>
+      </div>
+    </section>
   </main>
 
   <footer id="contacto" class="pie">
@@ -141,6 +181,7 @@
         <a href="#inicio">Inicio</a>
         <a href="#quienes">Quiénes somos</a>
         <a href="#sistemas">Sistemas</a>
+        <a href="#proceso">Proceso</a>
         <a href="#clientes" hidden>Clientes</a>
       </nav>
       <div>

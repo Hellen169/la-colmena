@@ -1,8 +1,8 @@
 // Generado a partir de main.ts: no editar aquí.
 
-const boton = document.querySelector                   (".boton-menu") ;
-const menu = document.querySelector             ("#menu") ;
-const enlaces = menu.querySelectorAll                   ("a");
+const boton = document.querySelector(".boton-menu");
+const menu = document.querySelector("#menu");
+const enlaces = menu.querySelectorAll("a");
 
 document.documentElement.classList.add("con-js");
 
@@ -26,10 +26,10 @@ document.addEventListener("click", (evento) => {
 });
 
 // Al bajar: la barra se oscurece y el menú marca la sección que se está viendo
-const barra = document.querySelector             (".barra") ;
+const barra = document.querySelector(".barra");
 const destinos = Array.from(enlaces)
   .filter((enlace) => !enlace.hidden)
-  .map((enlace) => ({ enlace, zona: document.querySelector             (enlace.hash)  }));
+  .map((enlace) => ({ enlace, zona: document.querySelector(enlace.hash)  }));
 let activo                           = null;
 
 function revisarBarra()       {
@@ -44,7 +44,7 @@ function revisarBarra()       {
 }
 
 // La consola de la portada escribe y borra sola
-const escrito = document.querySelector             ("#escrito") ;
+const escrito = document.querySelector("#escrito");
 const ideas           = ["tu idea", "tu web", "tu app", "tu sistema"];
 
 function escribir(indice        , letras        , borrando         )       {
@@ -64,10 +64,10 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
 }
 
 // Quiénes somos: al bajar entra el panal; solo se retira si se vuelve a subir
-const quienes = document.querySelector             ("#quienes") ;
-const escena = quienes.querySelector             (".escena") ;
-const lampara = quienes.querySelector             (".lampara") ;
-const noche = document.querySelector             (".noche") ;
+const quienes = document.querySelector("#quienes");
+const escena = quienes.querySelector(".escena");
+const lampara = quienes.querySelector(".lampara");
+const noche = document.querySelector(".noche");
 let fija = false;
 const limitar = (n        )         => Math.min(1, Math.max(0, n));
 
@@ -122,7 +122,7 @@ window.addEventListener("resize", medir);
 medir();
 
 // Nuestros clientes: reparte las celdas en columnas según el ancho; las pares bajan media celda
-const vitrina = document.querySelector             (".vitrina") ;
+const vitrina = document.querySelector(".vitrina");
 const celdas = Array.from(vitrina.children)                 ;
 
 function acomodar()       {
@@ -137,3 +137,17 @@ function acomodar()       {
 
 new ResizeObserver(acomodar).observe(vitrina.parentElement );
 acomodar();
+
+// Cuéntanos tu idea: abre el correo del visitante con el mensaje ya escrito
+const formulario = document.querySelector(".formulario");
+
+formulario.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  const datos = new FormData(formulario);
+  const nombre = String(datos.get("nombre")).trim();
+  const tipo = String(datos.get("tipo"));
+  const mensaje = String(datos.get("mensaje")).trim();
+  const asunto = encodeURIComponent(`${tipo}: ${nombre}`);
+  const cuerpo = encodeURIComponent(`Hola, soy ${nombre}.\r\nNecesito: ${tipo}\r\n\r\n${mensaje}`);
+  location.href = `${formulario.getAttribute("action")}?subject=${asunto}&body=${cuerpo}`;
+});
