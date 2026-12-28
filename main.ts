@@ -67,3 +67,26 @@ function escribir(indice: number, letras: number, borrando: boolean): void {
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   escribir(0, ideas[0].length, false);
 }
+
+// Quiénes somos: --p sube de 0 a 1 al entrar en la sección y baja al salir
+const quienes = document.querySelector<HTMLElement>("#quienes")!;
+const escena = quienes.querySelector<HTMLElement>(".escena")!;
+const limitar = (n: number): number => Math.min(1, Math.max(0, n));
+
+function alumbrar(): void {
+  const caja = quienes.getBoundingClientRect();
+  const alto = window.innerHeight;
+  // En pantalla grande la sección se queda quieta: el panal entra ya a la vista
+  const fija = getComputedStyle(escena).position === "sticky";
+  const entrada = fija
+    ? limitar((alto * 0.5 - caja.top) / (alto * 0.75))
+    : limitar((alto - caja.top) / (alto * 0.8));
+  const salida = fija
+    ? limitar((caja.bottom - alto * 0.5) / (alto * 0.75))
+    : limitar((caja.bottom - alto * 0.2) / (alto * 0.8));
+  document.documentElement.style.setProperty("--p", Math.min(entrada, salida).toFixed(3));
+}
+
+window.addEventListener("scroll", alumbrar, { passive: true });
+window.addEventListener("resize", alumbrar);
+alumbrar();
