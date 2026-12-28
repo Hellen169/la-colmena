@@ -376,3 +376,20 @@ body::after { opacity: var(--o, 0); }
   #quienes { height: 220vh; scroll-margin-top: -40vh; }
   .escena { position: sticky; top: 0; height: 100vh; padding: 4.5rem 0 0; -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 80%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 80%, transparent); }
 }
+
+/* ===== Teléfonos y tabletas: todo se escala y entra en pantalla ===== */
+@media (max-width: 900px) {
+  html { font-size: clamp(11px, min(3.8vw, 2.2vh), 17px); }
+  .portada { padding: 5rem 0 2rem; }
+  .portada-fila { gap: .5rem; }
+  .abeja { order: -1; width: auto; max-width: 100%; max-height: 30vh; max-height: 30svh; justify-self: center; }
+  .portada .etiqueta { margin-bottom: .7rem; }
+  .portada h1 { margin-bottom: .7rem; }
+  .portada p:not(.etiqueta, .consola) { font-size: 1.1rem; margin-bottom: 1rem; }
+  .consola { margin-bottom: 1rem; }
+  .boton { padding: .7rem 1.3rem; }
+  .codigo { --c: 5.6rem; }
+  .ramas { width: calc(5.6rem * 10); height: calc(5.6rem * 10); }
+  .escena { padding: 2.5rem 0 3rem; }
+  .celda { width: 13.5rem; padding: .8rem 2rem; }
+}
