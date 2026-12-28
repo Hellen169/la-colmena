@@ -1,8 +1,8 @@
 // Generado a partir de main.ts: no editar aquí.
 
-const boton = document.querySelector(".boton-menu");
-const menu = document.querySelector("#menu");
-const enlaces = menu.querySelectorAll("a");
+const boton = document.querySelector                   (".boton-menu") ;
+const menu = document.querySelector             ("#menu") ;
+const enlaces = menu.querySelectorAll                   ("a");
 
 document.documentElement.classList.add("con-js");
 
@@ -15,41 +15,36 @@ function abrirMenu(abierto         )       {
 boton.addEventListener("click", () => abrirMenu(!menu.classList.contains("abierto")));
 enlaces.forEach((enlace) => enlace.addEventListener("click", () => abrirMenu(false)));
 
-// Marca en el menú la sección que se está viendo
-const observador = new IntersectionObserver(
-  (entradas) => {
-    for (const entrada of entradas) {
-      if (!entrada.isIntersecting) continue;
-      enlaces.forEach((enlace) =>
-        enlace.classList.toggle("activo", enlace.hash === `#${entrada.target.id}`),
-      );
-    }
-  },
-  { rootMargin: "-40% 0px -55% 0px" },
-);
-
-document.querySelectorAll("main section").forEach((seccion) => observador.observe(seccion));
-
-// El menú se vuelve blanco al bajar
-const barra = document.querySelector(".barra");
-const revisarBarra = ()       => {
-  barra.classList.toggle("solida", window.scrollY > 40);
-};
-window.addEventListener("scroll", revisarBarra, { passive: true });
-revisarBarra();
-
-// Las tarjetas y celdas aparecen al llegar a ellas
-const revelador = new IntersectionObserver((entradas) => {
-  for (const entrada of entradas) {
-    if (!entrada.isIntersecting) continue;
-    entrada.target.classList.add("visible");
-    revelador.unobserve(entrada.target);
-  }
+// También se cierra con Escape o tocando fuera
+document.addEventListener("keydown", (evento) => {
+  if (evento.key !== "Escape" || !menu.classList.contains("abierto")) return;
+  abrirMenu(false);
+  boton.focus();
 });
-document.querySelectorAll(".aparece").forEach((elemento) => revelador.observe(elemento));
+document.addEventListener("click", (evento) => {
+  if (!barra.contains(evento.target        )) abrirMenu(false);
+});
+
+// Al bajar: la barra se oscurece y el menú marca la sección que se está viendo
+const barra = document.querySelector             (".barra") ;
+const destinos = Array.from(enlaces)
+  .filter((enlace) => !enlace.hidden)
+  .map((enlace) => ({ enlace, zona: document.querySelector             (enlace.hash)  }));
+let activo                           = null;
+
+function revisarBarra()       {
+  barra.classList.toggle("solida", window.scrollY > 40);
+  const alFinal = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+  const vistos = destinos.filter(({ zona }) => zona.getBoundingClientRect().top <= window.innerHeight * 0.45);
+  const actual = (alFinal ? destinos : vistos).at(-1)?.enlace ?? destinos[0].enlace;
+  if (actual === activo) return;
+  activo?.classList.remove("activo");
+  actual.classList.add("activo");
+  activo = actual;
+}
 
 // La consola de la portada escribe y borra sola
-const escrito = document.querySelector("#escrito");
+const escrito = document.querySelector             ("#escrito") ;
 const ideas           = ["tu idea", "tu web", "tu app", "tu sistema"];
 
 function escribir(indice        , letras        , borrando         )       {
@@ -69,37 +64,65 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
 }
 
 // Quiénes somos: al bajar entra el panal; solo se retira si se vuelve a subir
-const quienes = document.querySelector("#quienes");
-const escena = quienes.querySelector(".escena");
+const quienes = document.querySelector             ("#quienes") ;
+const escena = quienes.querySelector             (".escena") ;
+const lampara = quienes.querySelector             (".lampara") ;
+const noche = document.querySelector             (".noche") ;
+let fija = false;
 const limitar = (n        )         => Math.min(1, Math.max(0, n));
+
+// Las variables van solo en el panal (no en toda la página) y solo si cambian:
+// así el navegador no recalcula la página entera en cada cuadro
+const puestas                         = {};
+function poner(nombre        , valor        )       {
+  if (puestas[nombre] === valor) return;
+  puestas[nombre] = valor;
+  if (nombre === "--o") noche.style.opacity = valor;
+  else lampara.style.setProperty(nombre, valor);
+}
 
 function alumbrar()       {
   const caja = quienes.getBoundingClientRect();
   const alto = window.innerHeight;
   // En pantalla grande la sección se queda quieta: el panal entra ya a la vista
-  const fija = getComputedStyle(escena).position === "sticky";
   const entrada = fija
     ? limitar((alto * 0.5 - caja.top) / (alto * 0.75))
     : limitar((alto - caja.top) / (alto * 0.8));
   // El panal (--p) se queda al seguir bajando; la oscuridad (--o) se levanta
-  // cuando la sección ya casi salió, para que "Nuestra red" se vea
+  // cuando la sección ya casi salió, para que la siguiente se vea
   const salida = limitar((caja.bottom - alto * 0.15) / (alto * 0.5));
-  const raiz = document.documentElement.style;
-  raiz.setProperty("--p", entrada.toFixed(3));
-  raiz.setProperty("--o", Math.min(entrada, salida).toFixed(3));
+  poner("--p", entrada.toFixed(3));
+  poner("--o", Math.min(entrada, salida).toFixed(3));
   // Al salir, el panal no sube con la página (se partiría bajo el menú):
   // se queda en su sitio y se apaga entero
   const suelta = fija ? Math.max(0, alto - caja.bottom) : 0;
-  raiz.setProperty("--y", `${suelta.toFixed(0)}px`);
-  raiz.setProperty("--q", limitar(1 - suelta / (alto * 0.3)).toFixed(3));
+  poner("--y", `${suelta.toFixed(0)}px`);
+  const brillo = limitar(1 - suelta / (alto * 0.3));
+  poner("--q", brillo.toFixed(3));
+  // Sin nada que ver, las animaciones del panal descansan
+  lampara.classList.toggle("apagada", entrada === 0 || brillo === 0);
 }
 
-window.addEventListener("scroll", alumbrar, { passive: true });
-window.addEventListener("resize", alumbrar);
-alumbrar();
+function medir()       {
+  fija = getComputedStyle(escena).position === "sticky";
+  alumbrar();
+  revisarBarra();
+}
 
-// Nuestra red: reparte las celdas en columnas según el ancho; las pares bajan media celda
-const vitrina = document.querySelector(".vitrina");
+// Como mucho una vez por cuadro
+let pedido = 0;
+window.addEventListener("scroll", () => {
+  pedido ||= requestAnimationFrame(() => {
+    pedido = 0;
+    alumbrar();
+    revisarBarra();
+  });
+}, { passive: true });
+window.addEventListener("resize", medir);
+medir();
+
+// Nuestros clientes: reparte las celdas en columnas según el ancho; las pares bajan media celda
+const vitrina = document.querySelector             (".vitrina") ;
 const celdas = Array.from(vitrina.children)                 ;
 
 function acomodar()       {

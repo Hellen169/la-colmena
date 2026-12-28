@@ -4,12 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>La Colmena · Desarrolladores de software</title>
-  <meta name="description" content="La Colmena es una red de negocios que crecen juntos.">
+  <meta name="description" content="Desarrollamos software a la medida para negocios: páginas web, aplicaciones y sistemas listos para usar.">
+  <meta name="theme-color" content="#06050a">
+  <link rel="canonical" href="https://hellen169.github.io/la-colmena/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es">
+  <meta property="og:url" content="https://hellen169.github.io/la-colmena/">
+  <meta property="og:title" content="La Colmena · Desarrolladores de software">
+  <meta property="og:description" content="Desarrollamos software a la medida para negocios: páginas web, aplicaciones y sistemas listos para usar.">
+  <meta property="og:image" content="https://hellen169.github.io/la-colmena/vista-previa.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>document.documentElement.classList.add("con-js")</script>
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="stylesheet" href="estilos.css">
   <script src="main.js" defer></script>
 </head>
 <body>
+  <div class="noche" aria-hidden="true"></div>
   <header class="barra">
     <div class="contenedor barra-fila">
       <a class="marca" href="#inicio"><img src="logo.svg" alt="" width="40" height="40">La Colmena</a>
@@ -18,7 +31,8 @@
         <a href="#inicio">Inicio</a>
         <a href="#quienes">Quiénes somos</a>
         <a href="#sistemas">Sistemas</a>
-        <a href="#clientes">Clientes</a>
+        <a href="#clientes" hidden>Clientes</a>
+        <a href="#contacto">Contacto</a>
       </nav>
     </div>
   </header>
@@ -32,8 +46,8 @@
           <p>Somos La Colmena: creamos tecnología para negocios que quieren crecer.</p>
           <p class="consola" aria-hidden="true">&gt; colmena.crear("<span id="escrito">tu idea</span>")<i></i></p>
           <div class="acciones">
-            <a class="boton" href="#sistemas">Conoce los sistemas</a>
-            <a class="boton boton-claro" href="#quienes">Quiénes somos</a>
+            <a class="boton" href="#contacto">Escríbenos</a>
+            <a class="boton boton-claro" href="#sistemas">Conoce los sistemas</a>
           </div>
         </div>
         <img class="abeja" src="abeja.svg" alt="Abeja tecnológica de La Colmena" width="690" height="680">
@@ -42,7 +56,6 @@
 
     <section id="quienes" class="seccion">
       <div class="escena">
-        <div class="luces" aria-hidden="true"></div>
         <div class="contenedor dos">
           <div class="texto">
             <h2>Quiénes somos</h2>
@@ -91,7 +104,9 @@
       </div>
     </section>
 
-    <section id="clientes" class="seccion seccion-miel">
+    <!-- Oculta hasta tener clientes reales. Para mostrarla, quita "hidden" aquí
+         y en los dos enlaces "Clientes" (menú y pie). -->
+    <section id="clientes" class="seccion seccion-miel" hidden>
       <div class="contenedor">
         <h2>Nuestros clientes</h2>
         <p class="entrada">Negocios que ya usan nuestra plataforma.</p>
@@ -126,7 +141,7 @@
         <a href="#inicio">Inicio</a>
         <a href="#quienes">Quiénes somos</a>
         <a href="#sistemas">Sistemas</a>
-        <a href="#clientes">Clientes</a>
+        <a href="#clientes" hidden>Clientes</a>
       </nav>
       <div>
         <h3>Contacto</h3>
