@@ -299,3 +299,7 @@ body::after { opacity: var(--p, 0); }
   .luces::before { background: radial-gradient(ellipse 80% 24% at 50% 20%, rgb(255 196 0 / .5), transparent 100%); }
   .luces::after { -webkit-mask-image: radial-gradient(ellipse 90% 36% at 50% 20%, #000, transparent 100%); mask-image: radial-gradient(ellipse 90% 36% at 50% 20%, #000, transparent 100%); }
 }
+
+/* Sin fondo propio: la sección usa el mismo fondo de colmenas que el resto */
+body::after, .luces { display: none; }
+#quienes { background: none; }
