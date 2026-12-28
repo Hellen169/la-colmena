@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-265 -265 530 530">
+  <title>La Colmena</title>
+  <defs>
+    <!-- Una celda: borde amarillo y centro naranja -->
+    <g id="celda">
+      <polygon fill="#FFC80A" points="100,0 50,86.6 -50,86.6 -100,0 -50,-86.6 50,-86.6"/>
+      <polygon fill="#F7941D" points="78,0 39,67.5 -39,67.5 -78,0 -39,-67.5 39,-67.5"/>
+    </g>
+  </defs>
+  <use href="#celda"/>
+  <use href="#celda" y="-173.2"/>
+  <use href="#celda" y="173.2"/>
+  <use href="#celda" x="-150" y="-86.6"/>
+  <use href="#celda" x="150" y="-86.6"/>
+  <use href="#celda" x="-150" y="86.6"/>
+  <use href="#celda" x="150" y="86.6"/>
+</svg>

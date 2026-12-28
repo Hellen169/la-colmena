@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Colmena · Desarrolladores de software</title>
+  <meta name="description" content="La Colmena es una red de negocios que crecen juntos.">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="stylesheet" href="estilos.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <header class="barra">
+    <div class="contenedor barra-fila">
+      <a class="marca" href="#inicio"><img src="logo.svg" alt="" width="40" height="40">La Colmena</a>
+      <button class="boton-menu" type="button" aria-controls="menu" aria-expanded="false">Menú</button>
+      <nav id="menu" class="menu">
+        <a href="#inicio">Inicio</a>
+        <a href="#quienes">Quiénes somos</a>
+        <a href="#red">Nuestra red</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="portada">
+      <div class="contenedor portada-fila">
+        <div class="portada-texto">
+          <p class="etiqueta">Desarrolladores de software</p>
+          <h1>Construimos software, <span>celda a celda.</span></h1>
+          <p>Somos La Colmena: creamos tecnología para negocios que quieren crecer.</p>
+          <p class="consola" aria-hidden="true">&gt; colmena.crear("<span id="escrito">tu idea</span>")<i></i></p>
+          <div class="acciones">
+            <a class="boton" href="#red">Conoce la red</a>
+            <a class="boton boton-claro" href="#quienes">Quiénes somos</a>
+          </div>
+        </div>
+        <img class="abeja" src="abeja.svg" alt="Abeja tecnológica de La Colmena" width="690" height="680">
+      </div>
+    </section>
+
+    <section id="quienes" class="seccion">
+      <div class="contenedor">
+        <h2>Quiénes somos</h2>
+        <p class="entrada">En una colmena cada celda tiene su función y todas sostienen el panal. Así queremos trabajar: negocios distintos, unidos en una misma red.</p>
+        <div class="valores">
+          <article class="aparece">
+            <h3>Unión</h3>
+            <p>Un negocio solo llega hasta donde puede. En red, llega más lejos.</p>
+          </article>
+          <article class="aparece">
+            <h3>Trabajo</h3>
+            <p>Como las abejas: constancia y cada quien aportando lo suyo.</p>
+          </article>
+          <article class="aparece">
+            <h3>Crecimiento</h3>
+            <p>Cada celda nueva hace más grande la colmena para todos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="red" class="seccion seccion-miel">
+      <div class="contenedor">
+        <h2>Nuestra red</h2>
+        <p class="entrada">Estas son las celdas de la colmena. Y todavía queda mucho panal por llenar.</p>
+        <ul class="panal">
+          <li class="celda aparece">
+            <strong>Páginas Amarillas</strong>
+            <span>Directorio de servicios para Cuba</span>
+            <small>En construcción</small>
+          </li>
+          <li class="celda celda-libre aparece">
+            <strong>Próximamente</strong>
+            <span>Una nueva celda</span>
+          </li>
+          <li class="celda celda-libre aparece">
+            <strong>Tu negocio</strong>
+            <span>Este espacio puede ser tuyo</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">La Colmena · Red de negocios</div>
+  </footer>
+</body>
+</html>

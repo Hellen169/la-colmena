@@ -1,0 +1,69 @@
+// Generado a partir de main.ts: no editar aquí.
+
+const boton = document.querySelector(".boton-menu");
+const menu = document.querySelector("#menu");
+const enlaces = menu.querySelectorAll("a");
+
+document.documentElement.classList.add("con-js");
+
+// Menú desplegable en el móvil
+function abrirMenu(abierto         )       {
+  menu.classList.toggle("abierto", abierto);
+  boton.setAttribute("aria-expanded", String(abierto));
+}
+
+boton.addEventListener("click", () => abrirMenu(!menu.classList.contains("abierto")));
+enlaces.forEach((enlace) => enlace.addEventListener("click", () => abrirMenu(false)));
+
+// Marca en el menú la sección que se está viendo
+const observador = new IntersectionObserver(
+  (entradas) => {
+    for (const entrada of entradas) {
+      if (!entrada.isIntersecting) continue;
+      enlaces.forEach((enlace) =>
+        enlace.classList.toggle("activo", enlace.hash === `#${entrada.target.id}`),
+      );
+    }
+  },
+  { rootMargin: "-40% 0px -55% 0px" },
+);
+
+document.querySelectorAll("main section").forEach((seccion) => observador.observe(seccion));
+
+// El menú se vuelve blanco al bajar
+const barra = document.querySelector(".barra");
+const revisarBarra = ()       => {
+  barra.classList.toggle("solida", window.scrollY > 40);
+};
+window.addEventListener("scroll", revisarBarra, { passive: true });
+revisarBarra();
+
+// Las tarjetas y celdas aparecen al llegar a ellas
+const revelador = new IntersectionObserver((entradas) => {
+  for (const entrada of entradas) {
+    if (!entrada.isIntersecting) continue;
+    entrada.target.classList.add("visible");
+    revelador.unobserve(entrada.target);
+  }
+});
+document.querySelectorAll(".aparece").forEach((elemento) => revelador.observe(elemento));
+
+// La consola de la portada escribe y borra sola
+const escrito = document.querySelector("#escrito");
+const ideas           = ["tu idea", "tu web", "tu app", "tu sistema"];
+
+function escribir(indice        , letras        , borrando         )       {
+  const idea = ideas[indice];
+  escrito.textContent = idea.slice(0, letras);
+  if (!borrando && letras === idea.length) {
+    setTimeout(() => escribir(indice, letras, true), 1600);
+  } else if (borrando && letras === 0) {
+    setTimeout(() => escribir((indice + 1) % ideas.length, 0, false), 300);
+  } else {
+    setTimeout(() => escribir(indice, letras + (borrando ? -1 : 1), borrando), borrando ? 50 : 100);
+  }
+}
+
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  escribir(0, ideas[0].length, false);
+}

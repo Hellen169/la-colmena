@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Panal de código (para usar en otro lugar)</title>
+<style>
+:root { --miel: #f7941d; --amarillo: #ffc80a; --oscuro: #2b1a00; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 2rem; background: #140b06; font-family: system-ui, sans-serif; }
+/* Celdas de código: las 7 del logo, sólidas. Arriba a la derecha para no tapar la abeja */
+.codigo { --c: 6.6rem; list-style: none; margin: 0 auto; padding: 0; position: relative; width: calc(var(--c) * 2.5); height: calc(var(--c) * 2.598); filter: drop-shadow(0 10px 18px rgb(0 0 0 / .6)); animation: subir .8s .3s ease both; }
+.codigo li { position: absolute; isolation: isolate; width: var(--c); aspect-ratio: 1 / .866; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2; color: #fff; text-shadow: 0 1px 3px rgb(43 26 0 / .7); background: var(--amarillo); }
+.codigo li, .codigo li::before { clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+.codigo li::before { content: ""; position: absolute; inset: 7%; z-index: -1; background: var(--miel); animation: encender 7s infinite; }
+.codigo b { font: 800 calc(var(--c) * .22) ui-monospace, Consolas, monospace; }
+.codigo small { font-size: calc(var(--c) * .12); font-weight: 800; }
+.codigo li:nth-child(1) { left: calc(var(--c) * .75); top: calc(var(--c) * .866); }
+.codigo li:nth-child(2) { left: calc(var(--c) * .75); top: 0; }
+.codigo li:nth-child(3) { left: calc(var(--c) * 1.5); top: calc(var(--c) * .433); }
+.codigo li:nth-child(4) { left: calc(var(--c) * 1.5); top: calc(var(--c) * 1.299); }
+.codigo li:nth-child(5) { left: calc(var(--c) * .75); top: calc(var(--c) * 1.732); }
+.codigo li:nth-child(6) { left: 0; top: calc(var(--c) * 1.299); }
+.codigo li:nth-child(7) { left: 0; top: calc(var(--c) * .433); }
+.codigo li:nth-child(2)::before { animation-delay: 1s; }
+.codigo li:nth-child(3)::before { animation-delay: 2s; }
+.codigo li:nth-child(4)::before { animation-delay: 3s; }
+.codigo li:nth-child(5)::before { animation-delay: 4s; }
+.codigo li:nth-child(6)::before { animation-delay: 5s; }
+.codigo li:nth-child(7)::before { animation-delay: 6s; }
+@keyframes encender { 0%, 18%, 100% { background: #f7941d; } 6%, 12% { background: #c25e00; } }
+.codigo { filter: drop-shadow(0 0 16px rgb(255 170 0 / .7)); animation: none; }
+</style>
+</head>
+<body>
+<ul class="codigo" aria-label="Lo que hacemos"><li><b>&lt;/&gt;</b><small>Código</small></li><li><b>{ }</b><small>Web</small></li><li><b>( )</b><small>Apps</small></li><li><b>⇄</b><small>API</small></li><li><b>☁</b><small>Nube</small></li><li><b>≡</b><small>Datos</small></li><li><b>✎</b><small>Diseño</small></li></ul>
+</body>
+</html>
