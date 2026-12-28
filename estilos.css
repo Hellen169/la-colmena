@@ -333,3 +333,31 @@ body::after { opacity: var(--o, 0); }
 @media (min-width: 901px) and (min-height: 650px) {
   .escena { -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 80%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 80%, transparent); }
 }
+
+/* Celdas alargadas y sin relleno de color (--k = alto de la celda respecto al ancho) */
+.codigo { --k: 1.2; --c: 8.5rem; height: calc(var(--c) * var(--k) * 3); }
+.codigo li { aspect-ratio: 1 / var(--k); background: #ffd21f; }
+.codigo li::before { inset: 3px 4px; background: #0b0800; animation-name: encender-borde; }
+@keyframes encender-borde { 0%, 18%, 100% { background: #0b0800; } 6%, 12% { background: #3d2c00; } }
+.codigo li:nth-child(1) { top: calc(var(--c) * var(--k)); }
+.codigo li:nth-child(3) { top: calc(var(--c) * var(--k) * .5); }
+.codigo li:nth-child(4) { top: calc(var(--c) * var(--k) * 1.5); }
+.codigo li:nth-child(5) { top: calc(var(--c) * var(--k) * 2); }
+.codigo li:nth-child(6) { top: calc(var(--c) * var(--k) * 1.5); }
+.codigo li:nth-child(7) { top: calc(var(--c) * var(--k) * .5); }
+/* las celdas de luz se alargan igual para seguir encajando (1.2 / .866) */
+.ramas { width: calc(8.5rem * 10); height: calc(8.5rem * 10); scale: 1 1.386; }
+@media (max-width: 900px) {
+  .codigo { --c: 6.2rem; }
+  .ramas { width: calc(6.2rem * 10); height: calc(6.2rem * 10); }
+}
+
+/* Celdas transparentes: solo el borde, con la luz viéndose a través */
+.codigo li { background: none; clip-path: none; }
+.codigo li::before {
+  inset: 0; background: #ffd21f; animation-name: brillo-borde;
+  clip-path: polygon(evenodd, 25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%, 25% 0,
+    calc(25% + 2px) 4px, 4px 50%, calc(25% + 2px) calc(100% - 4px), calc(75% - 2px) calc(100% - 4px), calc(100% - 4px) 50%, calc(75% - 2px) 4px, calc(25% + 2px) 4px);
+}
+@keyframes brillo-borde { 0%, 18%, 100% { background: #ffd21f; } 6%, 12% { background: #fff6c2; } }
+.lampara::before { content: ""; position: absolute; inset: -15%; background: radial-gradient(closest-side, rgb(255 190 0 / .5), rgb(255 170 0 / .25) 55%, transparent); pointer-events: none; }
