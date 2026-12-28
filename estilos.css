@@ -4,7 +4,7 @@
   --oscuro: #2b1a00;
   --crema: #fff8e6;
   /* Fondo ilustrado de la portada */
-  --foto: url("banner.svg");
+  --foto: url("fondo.jpg");
 }
 
 * { box-sizing: border-box; }
@@ -138,7 +138,7 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(rgb(6 5 10 / .6), rgb(6 5 10 / .6)), url("banner.svg") center / cover;
+  background: linear-gradient(rgb(6 5 10 / .6), rgb(6 5 10 / .6)), url("fondo.jpg") center / cover;
 }
 
 /* Menú */
@@ -174,7 +174,7 @@ body::before {
 body::before {
   background:
     radial-gradient(ellipse at 45% 50%, rgb(0 0 0 / .55), rgb(0 0 0 / .15) 70%),
-    url("banner.svg") center / cover;
+    url("fondo.jpg") center / cover;
 }
 
 /* ===== Pie de página ===== */
@@ -538,3 +538,13 @@ html:not(.con-js) .vitrina { display: flex; flex-wrap: wrap; justify-content: ce
   .celdas .ir { padding: 0; }
   .celdas .ir a { padding: .8rem 2.2rem; }
 }
+
+/* ===== Rendimiento: sin sombras ni desenfoques calculados en vivo ===== */
+.barra.solida, .barra:has(.menu.abierto), html:not(.con-js) .barra { backdrop-filter: none; background: rgb(6 5 10 / .95); }
+.abeja, .codigo, .ramas, .celdas, .vitrina { filter: none; }
+/* Los anillos ya no laten: solo aparecen al bajar */
+.ramas g { animation: none; }
+/* El panal se mueve como una capa aparte, sin redibujarse */
+.lampara { will-change: transform, opacity; }
+.abeja { will-change: transform; }
+.codigo li::before { animation: none; }
