@@ -194,3 +194,11 @@ body::before {
 
 /* Pie */
 .pie { background: rgb(3 3 6 / .92); color: #c9d4ee; border-top: 1px solid rgb(95 228 255 / .25); }
+
+/* Sin corte: la portada usa el mismo fondo fijo que el resto de la página */
+.portada { background: transparent; clip-path: none; }
+body::before {
+  background:
+    radial-gradient(ellipse at 45% 50%, rgb(0 0 0 / .55), rgb(0 0 0 / .15) 70%),
+    url("banner.svg") center / cover;
+}
