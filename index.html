@@ -148,23 +148,24 @@
         <h2>Cuéntanos tu idea</h2>
         <p class="entrada">Escríbenos qué necesitas y te respondemos.</p>
         <form class="formulario" action="mailto:lacolmen4@gmail.com" method="post" enctype="text/plain">
-          <label>Tu nombre
-            <input name="nombre" type="text" autocomplete="name" maxlength="80" required>
+          <label class="campo">Tu nombre
+            <input name="nombre" type="text" autocomplete="name" maxlength="80" placeholder="¿Cómo te llamas?" required>
           </label>
-          <label>¿Qué necesitas?
-            <select name="tipo">
-              <option>Software a medida</option>
-              <option>Uno de sus productos</option>
-              <option>Página web</option>
-              <option>Aplicación</option>
-              <option>Otra cosa</option>
-            </select>
+          <fieldset>
+            <legend>¿Qué necesitas?</legend>
+            <div class="opciones">
+              <label><input type="radio" name="tipo" value="Software a medida" checked><span>Software a medida</span></label>
+              <label><input type="radio" name="tipo" value="Uno de sus productos"><span>Uno de sus productos</span></label>
+              <label><input type="radio" name="tipo" value="Página web"><span>Página web</span></label>
+              <label><input type="radio" name="tipo" value="Aplicación"><span>Aplicación</span></label>
+              <label><input type="radio" name="tipo" value="Otra cosa"><span>Otra cosa</span></label>
+            </div>
+          </fieldset>
+          <label class="campo">Tu mensaje
+            <textarea name="mensaje" rows="5" maxlength="1000" placeholder="Cuéntanos tu idea…" required></textarea>
           </label>
-          <label class="ancho">Tu mensaje
-            <textarea name="mensaje" rows="5" maxlength="1000" required></textarea>
-          </label>
-          <button class="boton ancho" type="submit">Enviar por correo</button>
-          <p class="ancho nota">Se abrirá tu aplicación de correo con el mensaje listo. Si no se abre, escríbenos a <a href="mailto:lacolmen4@gmail.com">lacolmen4@gmail.com</a>.</p>
+          <button class="enviar" type="submit">Enviar por correo</button>
+          <p class="nota">Se abrirá tu aplicación de correo con el mensaje listo. Si no se abre, escríbenos a <a href="mailto:lacolmen4@gmail.com">lacolmen4@gmail.com</a>.</p>
         </form>
       </div>
     </section>

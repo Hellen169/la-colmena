@@ -509,15 +509,26 @@ html:not(.con-js) .vitrina { display: flex; flex-wrap: wrap; justify-content: ce
   .pasos li:nth-child(even) { translate: none; }
 }
 
-/* ===== Cuéntanos tu idea ===== */
-.formulario { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 42rem; margin: 0 auto; padding: 1.8rem; text-align: left; border-radius: 1.2rem; background: rgb(8 10 22 / .85); border: 1px solid rgb(255 210 31 / .45); box-shadow: 0 14px 40px rgb(0 0 0 / .55); }
-.formulario label { display: flex; flex-direction: column; gap: .35rem; font-weight: 700; color: var(--amarillo); }
-.formulario :is(input, select, textarea) { width: 100%; font: inherit; font-size: max(16px, 1rem); font-weight: 400; color: #eef2ff; background: #05060d; border: 1px solid rgb(95 228 255 / .35); border-radius: .6rem; padding: .7rem .8rem; }
+/* ===== Cuéntanos tu idea: simple, campos claros y esquinas casi rectas ===== */
+.formulario { display: flex; flex-direction: column; gap: 1.2rem; max-width: 36rem; margin: 0 auto; text-align: left; }
+.formulario fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.formulario .campo { display: flex; flex-direction: column; gap: .4rem; }
+.formulario .campo, .formulario legend { color: #eef2ff; font-weight: 400; text-shadow: 0 1px 6px #000; }
+.formulario legend { padding: 0; margin-bottom: .4rem; }
+.formulario .campo :is(input, textarea), .opciones span { border: 1px solid rgb(255 255 255 / .28); border-radius: 4px; background: rgb(255 255 255 / .12); box-shadow: 0 0 16px rgb(255 255 255 / .1); }
+.formulario .campo :is(input, textarea) { width: 100%; font: inherit; font-size: max(16px, 1rem); color: #fff; padding: .75rem .9rem; transition: background .2s, border-color .2s; }
+.formulario .campo :is(input, textarea):focus { outline: 0; border-color: var(--amarillo); background: rgb(255 255 255 / .18); }
 .formulario textarea { resize: vertical; }
-.formulario .ancho { grid-column: 1 / -1; }
-.formulario .boton { justify-self: center; justify-content: center; border: 0; font: inherit; font-weight: 800; cursor: pointer; }
-.formulario .nota { margin: 0; text-align: center; font-size: .9rem; color: #c9d4ee; }
+.formulario ::placeholder { color: #c3cadb; }
+.opciones { display: flex; flex-wrap: wrap; gap: .5rem; }
+.opciones label { position: relative; cursor: pointer; }
+.opciones input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.opciones span { display: flex; align-items: center; min-height: 44px; padding: .4rem .9rem; color: #eef2ff; transition: background .2s, border-color .2s; }
+.opciones label:hover span { background: rgb(255 255 255 / .2); }
+.opciones input:checked + span { border-color: var(--amarillo); color: var(--amarillo); }
+.opciones input:focus-visible + span { outline: 2px solid var(--cian); outline-offset: 2px; }
+.enviar { align-self: flex-start; min-height: 44px; padding: .7rem 1.8rem; border: 0; border-radius: 4px; font: inherit; color: #0b0800; background: var(--amarillo); cursor: pointer; transition: filter .2s; }
+.enviar:hover { filter: brightness(1.12); }
+.formulario .nota { margin: 0; font-size: .9rem; color: #d5dcec; text-shadow: 0 1px 6px #000; }
 .formulario .nota a { color: var(--cian); overflow-wrap: anywhere; }
-@media (max-width: 600px) {
-  .formulario { grid-template-columns: minmax(0, 1fr); padding: 1.2rem; }
-}
+@media (max-width: 600px) { .enviar { align-self: stretch; } }
