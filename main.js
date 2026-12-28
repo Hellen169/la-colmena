@@ -151,3 +151,15 @@ formulario.addEventListener("submit", (evento) => {
   const cuerpo = encodeURIComponent(`Hola, soy ${nombre}.\r\nNecesito: ${tipo}\r\n\r\n${mensaje}`);
   location.href = `${formulario.getAttribute("action")}?subject=${asunto}&body=${cuerpo}`;
 });
+
+// Cómo trabajamos: se elige el trabajo y se muestra su panal
+const temas = document.querySelectorAll(".tipos button");
+const paneles = document.querySelectorAll(".panel");
+
+function verTema(tipo        )       {
+  temas.forEach((tema) => tema.setAttribute("aria-pressed", String(tema.dataset.tipo === tipo)));
+  paneles.forEach((panel) => (panel.hidden = panel.dataset.tipo !== tipo));
+}
+
+temas.forEach((tema) => tema.addEventListener("click", () => verTema(tema.dataset.tipo )));
+verTema("medida");
