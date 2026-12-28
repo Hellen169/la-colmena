@@ -326,3 +326,10 @@ body::after { display: block; }
 /* La luz se apaga antes de llegar al texto */
 .ramas { -webkit-mask-image: radial-gradient(circle, #000 20%, rgb(0 0 0 / .45) 33%, transparent 48%); mask-image: radial-gradient(circle, #000 20%, rgb(0 0 0 / .45) 33%, transparent 48%); }
 @media (max-width: 900px) { .ramas { -webkit-mask-image: radial-gradient(circle, #000 14%, rgb(0 0 0 / .3) 25%, transparent 36%); mask-image: radial-gradient(circle, #000 14%, rgb(0 0 0 / .3) 25%, transparent 36%); } }
+
+/* La oscuridad se levanta al dejar la sección; el panal no se regresa */
+body::after { opacity: var(--o, 0); }
+/* Sin borde recto al salir: la luz se difumina arriba y abajo de la sección */
+@media (min-width: 901px) and (min-height: 650px) {
+  .escena { -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 80%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 80%, transparent); }
+}

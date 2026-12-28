@@ -68,7 +68,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   escribir(0, ideas[0].length, false);
 }
 
-// Quiénes somos: --p sube de 0 a 1 al entrar en la sección y baja al salir
+// Quiénes somos: al bajar entra el panal; solo se retira si se vuelve a subir
 const quienes = document.querySelector<HTMLElement>("#quienes")!;
 const escena = quienes.querySelector<HTMLElement>(".escena")!;
 const limitar = (n: number): number => Math.min(1, Math.max(0, n));
@@ -81,10 +81,12 @@ function alumbrar(): void {
   const entrada = fija
     ? limitar((alto * 0.5 - caja.top) / (alto * 0.75))
     : limitar((alto - caja.top) / (alto * 0.8));
-  const salida = fija
-    ? limitar((caja.bottom - alto * 0.5) / (alto * 0.75))
-    : limitar((caja.bottom - alto * 0.2) / (alto * 0.8));
-  document.documentElement.style.setProperty("--p", Math.min(entrada, salida).toFixed(3));
+  // El panal (--p) se queda al seguir bajando; la oscuridad (--o) se levanta
+  // cuando la sección ya casi salió, para que "Nuestra red" se vea
+  const salida = limitar((caja.bottom - alto * 0.15) / (alto * 0.5));
+  const raiz = document.documentElement.style;
+  raiz.setProperty("--p", entrada.toFixed(3));
+  raiz.setProperty("--o", Math.min(entrada, salida).toFixed(3));
 }
 
 window.addEventListener("scroll", alumbrar, { passive: true });
