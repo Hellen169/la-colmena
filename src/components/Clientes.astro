@@ -1,0 +1,27 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<!-- Oculta hasta tener clientes reales. Para mostrarla, quita "hidden" aquí
+     y en los dos enlaces "Clientes" (menú y pie). -->
+<section id="clientes" class="seccion seccion-miel" hidden>
+  <div class="contenedor">
+    <h2>Nuestros clientes</h2>
+    <p class="entrada">Negocios que ya usan nuestra plataforma.</p>
+    <!-- Cada <li> es una celda: cambia imagen-aqui.svg por la foto o el logo de cada cliente.
+         Se pueden añadir o quitar celdas; el panal se reacomoda solo. -->
+    <ul class="vitrina">
+      <li><img src={`${base}imagen-aqui.svg`} alt="Espacio para la imagen de un cliente" width="120" height="120"></li>
+      <li><img src={`${base}imagen-aqui.svg`} alt="Espacio para la imagen de un cliente" width="120" height="120"></li>
+      <li><img src={`${base}imagen-aqui.svg`} alt="Espacio para la imagen de un cliente" width="120" height="120"></li>
+      <li><img src={`${base}imagen-aqui.svg`} alt="Espacio para la imagen de un cliente" width="120" height="120"></li>
+      <li><img src={`${base}imagen-aqui.svg`} alt="Espacio para la imagen de un cliente" width="120" height="120"></li>
+      <li><img src={`${base}imagen-aqui.svg`} alt="Espacio para la imagen de un cliente" width="120" height="120"></li>
+      <li><img src={`${base}imagen-aqui.svg`} alt="Espacio para la imagen de un cliente" width="120" height="120"></li>
+      <li><img src={`${base}imagen-aqui.svg`} alt="Espacio para la imagen de un cliente" width="120" height="120"></li>
+      <li><img src={`${base}imagen-aqui.svg`} alt="Espacio para la imagen de un cliente" width="120" height="120"></li>
+      <li><img src={`${base}imagen-aqui.svg`} alt="Espacio para la imagen de un cliente" width="120" height="120"></li>
+      <li><img src={`${base}imagen-aqui.svg`} alt="Espacio para la imagen de un cliente" width="120" height="120"></li>
+      <li><img src={`${base}imagen-aqui.svg`} alt="Espacio para la imagen de un cliente" width="120" height="120"></li>
+    </ul>
+  </div>
+</section>

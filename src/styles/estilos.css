@@ -4,7 +4,7 @@
   --oscuro: #2b1a00;
   --crema: #fff8e6;
   /* Fondo ilustrado de la portada */
-  --foto: url("fondo.jpg");
+  --foto: url("../assets/fondo.jpg");
 }
 
 * { box-sizing: border-box; }
@@ -138,7 +138,7 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(rgb(6 5 10 / .6), rgb(6 5 10 / .6)), url("fondo.jpg") center / cover;
+  background: linear-gradient(rgb(6 5 10 / .6), rgb(6 5 10 / .6)), url("../assets/fondo.jpg") center / cover;
 }
 
 /* Menú */
@@ -174,7 +174,7 @@ body::before {
 body::before {
   background:
     radial-gradient(ellipse at 45% 50%, rgb(0 0 0 / .55), rgb(0 0 0 / .15) 70%),
-    url("fondo.jpg") center / cover;
+    url("../assets/fondo.jpg") center / cover;
 }
 
 /* ===== Pie de página ===== */
@@ -410,7 +410,7 @@ body::before {
 .vitrina li::after { display: none; }
 
 /* Marcadores "aquí va una imagen" */
-.vitrina li img[src="imagen-aqui.svg"] { object-fit: contain; background: rgb(255 190 0 / .08); opacity: .8; }
+.vitrina li img[src$="imagen-aqui.svg"] { object-fit: contain; background: rgb(255 190 0 / .08); opacity: .8; }
 .sistemas .captura { display: flex; align-items: center; justify-content: center; }
 .sistemas .captura img { height: 80%; width: auto; opacity: .8; }
 

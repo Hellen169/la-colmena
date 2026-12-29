@@ -1,6 +1,0 @@
-services:
-  - type: web
-    name: la-colmena
-    runtime: static
-    buildCommand: echo "Sin compilacion"
-    staticPublishPath: .

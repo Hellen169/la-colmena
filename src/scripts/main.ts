@@ -1,4 +1,4 @@
-// Se edita este archivo; main.js se genera a partir de él.
+// Astro compila este archivo al publicar.
 
 const boton = document.querySelector<HTMLButtonElement>(".boton-menu")!;
 const menu = document.querySelector<HTMLElement>("#menu")!;

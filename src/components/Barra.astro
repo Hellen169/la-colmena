@@ -1,0 +1,17 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<header class="barra">
+  <div class="contenedor barra-fila">
+    <a class="marca" href="#inicio"><img src={`${base}logo.svg`} alt="" width="40" height="40">La Colmena</a>
+    <button class="boton-menu" type="button" aria-controls="menu" aria-expanded="false">Menú</button>
+    <nav id="menu" class="menu">
+      <a href="#inicio">Inicio</a>
+      <a href="#quienes">Quiénes somos</a>
+      <a href="#sistemas">Sistemas</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#clientes" hidden>Clientes</a>
+      <a href="#idea">Contacto</a>
+    </nav>
+  </div>
+</header>

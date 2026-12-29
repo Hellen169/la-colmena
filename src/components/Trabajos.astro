@@ -1,0 +1,22 @@
+---
+import { trabajos } from "../data/trabajos";
+---
+<section id="proceso" class="seccion">
+  <div class="contenedor">
+    <h2>Cómo trabajamos</h2>
+    <p class="entrada">Elige un trabajo y mira lo que ganas al usarlo.</p>
+    <div class="tipos">
+      {trabajos.map(({ clave, nombre }, i) => (
+        <button type="button" data-tipo={clave} aria-pressed={i === 0 ? "true" : "false"}>{nombre}</button>
+      ))}
+    </div>
+    {trabajos.map(({ clave, nombre, ventajas }) => (
+      <ul class="celdas panel" data-tipo={clave} aria-label={`Ventajas de ${nombre}`}>
+        {ventajas.map(({ titulo, texto }) => (
+          <li><h3>{titulo}</h3><p>{texto}</p></li>
+        ))}
+        <li class="ir"><a href="#idea"><h3>¿Lo quieres?</h3><p>Cuéntanos tu idea →</p></a></li>
+      </ul>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+import Barra from "../components/Barra.astro";
+import Portada from "../components/Portada.astro";
+import Quienes from "../components/Quienes.astro";
+import Sistemas from "../components/Sistemas.astro";
+import Trabajos from "../components/Trabajos.astro";
+import Clientes from "../components/Clientes.astro";
+import Idea from "../components/Idea.astro";
+import Pie from "../components/Pie.astro";
+---
+<Base>
+  <div class="noche" aria-hidden="true"></div>
+  <Barra />
+  <main>
+    <Portada />
+    <Quienes />
+    <Sistemas />
+    <Trabajos />
+    <Clientes />
+    <Idea />
+  </main>
+  <Pie />
+</Base>

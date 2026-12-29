@@ -1,0 +1,18 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<section id="inicio" class="portada">
+  <div class="contenedor portada-fila">
+    <div class="portada-texto">
+      <p class="etiqueta">Desarrolladores de software</p>
+      <h1>Construimos software, <span>celda a celda.</span></h1>
+      <p>Somos La Colmena: creamos tecnología para negocios que quieren crecer.</p>
+      <p class="consola" aria-hidden="true">&gt; colmena.crear("<span id="escrito">tu idea</span>")<i></i></p>
+      <div class="acciones">
+        <a class="boton" href="#idea">Escríbenos</a>
+        <a class="boton boton-claro" href="#sistemas">Conoce los sistemas</a>
+      </div>
+    </div>
+    <img class="abeja" src={`${base}abeja.svg`} alt="Abeja tecnológica de La Colmena" width="690" height="680">
+  </div>
+</section>
